@@ -5,6 +5,8 @@ import com.library.model.Book;
 import com.library.model.Member;
 import com.library.service.LibraryService;
 
+import java.util.List;
+
 public class LibraryController {
 
     private LibraryService libraryService;
@@ -23,5 +25,29 @@ public class LibraryController {
 
     public Member saveMember(Member member) {
         return libraryService.saveMember(member);
+    }
+
+    public Author findAuthorById(int id) {
+        return libraryService.findAuthorById(id);
+    }
+
+    public Book findBookById(int id) {
+        return libraryService.findBookById(id);
+    }
+
+    public Member findMemberById(int id) {
+        return libraryService.findMemberById(id);
+    }
+
+    public List<Author> findAllAuthor() {
+        return libraryService.findAllAuthor();
+    }
+
+    public List<Book> findAllBooks() {
+        return libraryService.findAllBooks();
+    }
+
+    public List<Member> findAllMembers() {
+        return libraryService.findAllMembers();
     }
 }
