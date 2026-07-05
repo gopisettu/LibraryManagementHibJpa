@@ -1,0 +1,57 @@
+package com.library.libraryConfig;
+
+import com.library.model.Author;
+import com.library.model.Book;
+import com.library.model.Member;
+import org.hibernate.SessionFactory;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.hibernate.cfg.AvailableSettings;
+
+import org.hibernate.cfg.Configuration;
+
+import static org.hibernate.cfg.Environment.getProperties;
+
+public class LibraryConfig {
+   public static  SessionFactory sessionFactory;
+
+    public  static SessionFactory getSessionFactory(){
+        if(sessionFactory == null) {
+            try {
+                Configuration config = new Configuration();
+                config.setProperty(AvailableSettings.JAKARTA_JDBC_URL, "jdbc:mysql://localhost:3306/librarydb");
+                config.setProperty(AvailableSettings.JAKARTA_JDBC_USER, "root");
+                config.setProperty(AvailableSettings.JAKARTA_JDBC_PASSWORD, "NewPassword@123");
+                config.setProperty(AvailableSettings.JAKARTA_JDBC_DRIVER, "com.mysql.cj.jdbc.Driver");
+
+                config.setProperty(AvailableSettings.DIALECT, "org.hibernate.dialect.MySQLDialect");
+                config.setProperty(AvailableSettings.HBM2DDL_AUTO, "update");
+
+
+                config.addAnnotatedClass(Author.class);
+                config.addAnnotatedClass(Book.class);
+                config.addAnnotatedClass(Member.class);
+
+
+                StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+                        .applySettings(config.getProperties())
+                        .build();
+
+                sessionFactory = config.buildSessionFactory(registry);
+            }
+            catch(Exception e){
+                throw  new RuntimeException(e.getMessage());
+
+            }
+
+        }
+        return  sessionFactory;
+
+
+
+     }
+    public static void closeFactory(){
+        if(sessionFactory != null)
+            sessionFactory.close();
+    }
+}
