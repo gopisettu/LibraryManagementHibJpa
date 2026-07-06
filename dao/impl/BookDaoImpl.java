@@ -79,4 +79,44 @@ public class BookDaoImpl implements BookDao {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public Book updateBook(Book book) {
+        Transaction transaction=null;
+        try(Session session=sessionFactory.openSession()){
+            transaction= session.beginTransaction();
+            session.update(book);
+            transaction.commit();
+            return book;
+
+        }
+        catch (Exception e) {
+
+            if (transaction != null &&
+                    transaction.getStatus().canRollback()) {
+                transaction.rollback();
+            }
+
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void deleteBook(Book book) {
+        Transaction transaction=null;
+        try(Session session=sessionFactory.openSession()){
+            transaction =session.beginTransaction();
+            session.delete(book);
+            transaction.commit();
+        }
+        catch (Exception e){
+            if (transaction != null &&
+                    transaction.getStatus().canRollback()) {
+                transaction.rollback();
+            }
+
+            throw new RuntimeException(e);
+
+        }
+    }
 }

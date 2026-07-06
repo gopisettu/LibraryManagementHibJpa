@@ -11,4 +11,8 @@ public interface MemberDao {
 
 
     List<Member> findAllMembers();
+
+    Member updateMember(Member member);
+
+    void deleteMember(Member member);
 }

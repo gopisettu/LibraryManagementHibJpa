@@ -12,4 +12,8 @@ public interface BookDao {
 
 
     List<Book> findAllBooks();
+
+    Book updateBook(Book book);
+
+    void deleteBook(Book book);
 }

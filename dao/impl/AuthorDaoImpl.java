@@ -85,4 +85,23 @@ public class AuthorDaoImpl implements AuthorDao {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public void deleteAuthor(Author author) {
+        Transaction transaction=null;
+        try(Session session=sessionFactory.openSession()){
+            transaction =session.beginTransaction();
+            session.delete(author);
+            transaction.commit();
+        }
+        catch (Exception e){
+            if (transaction != null &&
+                    transaction.getStatus().canRollback()) {
+                transaction.rollback();
+            }
+
+            throw new RuntimeException(e);
+
+        }
+    }
 }

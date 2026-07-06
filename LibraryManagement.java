@@ -168,6 +168,114 @@ case  4->{
                     System.out.println(members);
                     break;
                 }
+
+                case 10->{
+                    libraryController=new LibraryController();
+                    System.out.println("Enter Book Id to Update : ");
+                    int id=sc.nextInt();
+                    sc.nextLine();
+                    Book book=libraryController.findBookById(id);
+                    if(book != null){
+                        System.out.println("Enter New Title : ");
+                        book.setTitle(sc.nextLine());
+                        System.out.println("Entre New Type : ");
+                        Arrays.stream(Genre.values()).forEach(System.out::println);
+                        book.setGenre(Genre.valueOf(sc.nextLine()));
+                        System.out.println("Enter New Status : ");
+                        Arrays.stream(Status.values()).forEach(System.out::println);
+                        book.setStatus(Status.valueOf(sc.nextLine()));
+
+                        System.out.println("Enter Published Year:");
+                        book.setPublishedYear(sc.nextInt());
+
+                        book = libraryController.updateBook(book);
+
+                        System.out.println("Book Updated Successfully.");
+                        System.out.println(book);
+
+
+                    }
+                    else {
+                        System.out.println("Book not found ");
+                    }
+
+                }
+
+                case 11->{
+                    libraryController=new LibraryController();
+                    System.out.println("Enter Member Id to Update : ");
+                    int id=sc.nextInt();
+                    sc.nextLine();
+                    Member member=libraryController.findMemberById(id);
+                    if(member != null){
+                        System.out.println("Enter New Name : ");
+                        member.setName(sc.nextLine());
+                        System.out.println("Entre New Email : ");
+                        member.setEmail(sc.nextLine());
+                        System.out.println("Enter New MemberShipType : ");
+                        Arrays.stream(MembershipType.values()).forEach(System.out::println);
+                        member.setMembershipType(MembershipType.valueOf(sc.nextLine()));
+
+
+
+                        member = libraryController.updateMember(member);
+
+                        System.out.println("Member Updated Successfully.");
+                        System.out.println(member);
+
+
+                    }
+                    else {
+                        System.out.println("Book not found ");
+                    }
+
+
+
+
+
+
+                }
+
+                case 12 -> {
+                    try {
+                        System.out.println("Enter Book Id to Delete : ");
+                        int bookId = sc.nextInt();
+                        libraryController = new LibraryController();
+                        libraryController.deleteBook(bookId);
+                        System.out.println("Book successfully Deleted");
+                    } catch (Exception e) {
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+
+                }
+
+                case 13->{
+                    try {
+                        System.out.println("Enter Author Id to Delete : ");
+                        int authorId = sc.nextInt();
+                        libraryController = new LibraryController();
+                        libraryController.deleteAuthor(authorId);
+                        System.out.println("Author successfully Deleted");
+                    }catch (Exception e){
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+
+                }
+                case 14 ->{
+                    try {
+                        System.out.println("Enter Member Id to Delete : ");
+                        int memberId = sc.nextInt();
+                        libraryController = new LibraryController();
+                        libraryController.deleteMember(memberId);
+                        System.out.println("Member successfully Deleted");
+                    }catch (Exception e){
+                        System.out.println(e.getMessage());
+                    }
+
+                }
+
                 default -> System.out.println("wrong choice");
 
 

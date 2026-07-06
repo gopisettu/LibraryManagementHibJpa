@@ -10,4 +10,6 @@ public interface AuthorDao {
     Author findAuthorById(int id);
 
     List<Author> findAllAuthor();
+
+    void deleteAuthor(Author author);
 }

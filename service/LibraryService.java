@@ -53,4 +53,38 @@ public class LibraryService {
     public List<Member> findAllMembers() {
         return memberDao.findAllMembers();
     }
+
+    public Book updateBook(Book book) {
+        return bookDao.updateBook(book);
+    }
+
+    public Member updateMember(Member member) {
+        return  memberDao.updateMember(member);
+    }
+
+    public void deleteBook(int bookId) {
+        Book book=bookDao.findBookById(bookId);
+        if(book ==null){
+            throw new RuntimeException("Book not found for Book Id "+bookId);
+        }
+
+         bookDao.deleteBook(book);
+    }
+
+    public void deleteAuthor(int authorId) {
+        Author author=authorDao.findAuthorById(authorId);
+        if(author == null){
+            throw new RuntimeException("Author not found for Author Id "+authorId);
+        }
+        authorDao.deleteAuthor(author);
+    }
+
+    public void deleteMember(int memberId) {
+        Member member=memberDao.findMemberById(memberId);
+        if( member== null){
+            throw  new RuntimeException(("Member not found for Memeber Id "+memberId));
+
+        }
+        memberDao.deleteMember(member);
+    }
 }

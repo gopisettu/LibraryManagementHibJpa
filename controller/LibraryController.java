@@ -50,4 +50,24 @@ public class LibraryController {
     public List<Member> findAllMembers() {
         return libraryService.findAllMembers();
     }
+
+    public Book updateBook(Book book) {
+        return libraryService.updateBook(book);
+    }
+
+    public Member updateMember(Member member) {
+        return libraryService.updateMember(member);
+    }
+
+    public void deleteBook(int bookId) {
+        libraryService.deleteBook(bookId);
+    }
+
+    public void deleteAuthor(int authorId) {
+         libraryService.deleteAuthor(authorId);
+    }
+
+    public void deleteMember(int memberId) {
+        libraryService.deleteMember(memberId);
+    }
 }
