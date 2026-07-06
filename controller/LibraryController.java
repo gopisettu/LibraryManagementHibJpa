@@ -1,9 +1,12 @@
 package com.library.controller;
 
+import com.library.enums.Genre;
+import com.library.enums.Status;
 import com.library.model.Author;
 import com.library.model.Book;
 import com.library.model.Member;
 import com.library.service.LibraryService;
+
 
 import java.util.List;
 
@@ -69,5 +72,17 @@ public class LibraryController {
 
     public void deleteMember(int memberId) {
         libraryService.deleteMember(memberId);
+    }
+
+    public List<Book> findBookByAuthor(int authorId) {
+        return libraryService.findBookByAuthor(authorId);
+    }
+
+    public List<Book> findBorrowedBooks(int memberId) {
+        return libraryService.findBorrowedBooks(memberId);
+    }
+
+    public List<Book> filterBooks(Genre genre, Status status, int year, int authorId,String title) {
+        return libraryService.filterBooks(genre,status,year, authorId,title);
     }
 }

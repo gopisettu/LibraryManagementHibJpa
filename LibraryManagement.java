@@ -13,6 +13,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
+
+
 public class LibraryManagement {
 
     public static void main(String args[]) {
@@ -93,27 +95,53 @@ public class LibraryManagement {
                     book.setTitle(sc.nextLine());
 
                     System.out.println("Select Genre:");
-
                     Arrays.stream(Genre.values()).forEach(System.out::println);
-
-                    book.setGenre(Genre.valueOf(sc.nextLine().toUpperCase()));
+                    book.setGenre(Genre.valueOf(sc.nextLine().trim().toUpperCase()));
 
                     System.out.println("Select Status:");
-
                     Arrays.stream(Status.values()).forEach(System.out::println);
-
-                    book.setStatus(Status.valueOf(sc.nextLine().toUpperCase()));
+                    book.setStatus(Status.valueOf(sc.nextLine().trim().toUpperCase()));
 
                     System.out.println("Enter Published Year:");
+                    book.setPublishedYear(Integer.parseInt(sc.nextLine()));
 
-                    int year = sc.nextInt();
-                    sc.nextLine();
+                    // ----------- Author ----------------
+                    System.out.println("Enter Author Id:");
+                    int authorId = sc.nextInt();
 
-                    book.setPublishedYear(year);
+                    Author author = libraryController.findAuthorById(authorId);
 
-                    book = libraryController.saveBook(book);
-                    System.out.println(book);
-                    break;
+                    if (author == null) {
+                        System.out.println("Author Not Found.");
+                        break;
+                    }
+
+                    book.setAuthor(author);
+
+                    // ----------- Borrowed Member ----------------
+                    if (book.getStatus() == Status.BORROWED) {
+
+                        System.out.println("Enter Member Id:");
+                        int memberId = sc.nextInt();
+
+                        Member member = libraryController.findMemberById(memberId);
+
+                        if (member == null) {
+                            System.out.println("Member Not Found.");
+                            break;
+                        }
+
+                        book.setBorrowedBy(member);
+
+                    } else {
+
+                        book.setBorrowedBy(null);
+                    }
+
+                    Book savedBook = libraryController.saveBook(book);
+
+                    System.out.println("Book Saved Successfully");
+                    System.out.println(savedBook);
                 }
 case  4->{
     libraryController = new LibraryController();
@@ -273,7 +301,45 @@ case  4->{
                     }catch (Exception e){
                         System.out.println(e.getMessage());
                     }
+                    break;
+                }
+                case 15 ->{
+                    try {
 
+
+                    libraryController=new LibraryController();
+                    System.out.println("Enter the Author Id : ");
+                    int authorId=sc.nextInt();
+                   List<Book> book=libraryController.findBookByAuthor(authorId);
+                    System.out.println(book);}
+                    catch (Exception e){
+                        System.out.println(e.getMessage());
+                    }
+                   break;
+                }
+                case 16 ->{
+
+                    try {
+
+
+                        libraryController=new LibraryController();
+                        System.out.println("Enter the Member Id : ");
+                        int memberId=sc.nextInt();
+                        List<Book> book=libraryController.findBorrowedBooks(memberId);
+                        System.out.println(book);}
+                    catch (Exception e){
+                        System.out.println(e.getMessage());
+                    }
+                }
+                case 17 ->{
+                    libraryController=new LibraryController();
+                    Genre genre=Genre.HISTORY ;
+                    Status status=Status.LOST;
+                    int year=0;
+                    int authorId=0;
+                    String title=null;
+                    List<Book> book=libraryController.filterBooks(genre,status,year,authorId,title);
+                    book.forEach(System.out::println);
                 }
 
                 default -> System.out.println("wrong choice");

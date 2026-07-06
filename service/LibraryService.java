@@ -6,6 +6,8 @@ import com.library.dao.MemberDao;
 import com.library.dao.impl.AuthorDaoImpl;
 import com.library.dao.impl.BookDaoImpl;
 import com.library.dao.impl.MemberDaoImpl;
+import com.library.enums.Genre;
+import com.library.enums.Status;
 import com.library.model.Author;
 import com.library.model.Book;
 import com.library.model.Member;
@@ -86,5 +88,17 @@ public class LibraryService {
 
         }
         memberDao.deleteMember(member);
+    }
+
+    public List<Book> findBookByAuthor(int authorId) {
+        return  bookDao.findBookByAuthor(authorId);
+    }
+
+    public List<Book> findBorrowedBooks(int memberId) {
+        return bookDao.findBorrowedBooks(memberId);
+    }
+
+    public List<Book> filterBooks(Genre genre, Status status, int year, int authorId, String title) {
+        return bookDao. filterBooks(genre,status,year, authorId,title);
     }
 }
