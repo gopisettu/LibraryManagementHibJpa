@@ -4,6 +4,7 @@ import com.library.enums.Genre;
 import com.library.enums.Status;
 import com.library.model.Author;
 import com.library.model.Book;
+import com.library.model.EventRegistration;
 import com.library.model.Member;
 import com.library.service.LibraryService;
 
@@ -84,5 +85,9 @@ public class LibraryController {
 
     public List<Book> filterBooks(Genre genre, Status status, int year, int authorId,String title) {
         return libraryService.filterBooks(genre,status,year, authorId,title);
+    }
+
+    public List<EventRegistration> findRegistrationsForEvent(long eventId) {
+        return libraryService.findRegistrationsForEvent(eventId);
     }
 }

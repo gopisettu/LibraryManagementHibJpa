@@ -6,6 +6,7 @@ import com.library.enums.MembershipType;
 import com.library.enums.Status;
 import com.library.model.Author;
 import com.library.model.Book;
+import com.library.model.EventRegistration;
 import com.library.model.Member;
 
 import java.time.Instant;
@@ -42,6 +43,7 @@ public class LibraryManagement {
             System.out.println("15. Find Books By Author");
             System.out.println("16. Find Books Borrowed By Member");
             System.out.println("17. Filter Books");
+            System.out.println("18. Find Registrations For Event ID");
             System.out.println("0. Exit");
             System.out.print("Enter Your Choice: ");
 
@@ -340,6 +342,13 @@ case  4->{
                     String title=null;
                     List<Book> book=libraryController.filterBooks(genre,status,year,authorId,title);
                     book.forEach(System.out::println);
+                }
+                case 18 ->{
+                    libraryController=new LibraryController();
+                    System.out.println("Enter Event Id : ");
+                    long eventId=sc.nextInt();
+                    List<EventRegistration> eventRegistrations=libraryController.findRegistrationsForEvent(eventId);
+                    eventRegistrations.forEach(System.out::println);
                 }
 
                 default -> System.out.println("wrong choice");

@@ -2,14 +2,17 @@ package com.library.service;
 
 import com.library.dao.AuthorDao;
 import com.library.dao.BookDao;
+import com.library.dao.EventRegistrationDao;
 import com.library.dao.MemberDao;
 import com.library.dao.impl.AuthorDaoImpl;
 import com.library.dao.impl.BookDaoImpl;
+import com.library.dao.impl.EventRegistrationDaoImpl;
 import com.library.dao.impl.MemberDaoImpl;
 import com.library.enums.Genre;
 import com.library.enums.Status;
 import com.library.model.Author;
 import com.library.model.Book;
+import com.library.model.EventRegistration;
 import com.library.model.Member;
 
 import java.util.List;
@@ -19,6 +22,7 @@ public class LibraryService {
     private BookDao bookDao = new BookDaoImpl();
     private AuthorDao authorDao= new AuthorDaoImpl();
     private MemberDao memberDao=new MemberDaoImpl();
+    private EventRegistrationDao eventRegistrationDao=new EventRegistrationDaoImpl();
 
     public Book saveBook(Book book) {
         return bookDao.saveBook(book);
@@ -100,5 +104,9 @@ public class LibraryService {
 
     public List<Book> filterBooks(Genre genre, Status status, int year, int authorId, String title) {
         return bookDao. filterBooks(genre,status,year, authorId,title);
+    }
+
+    public List<EventRegistration> findRegistrationsForEvent(long eventId) {
+        return eventRegistrationDao.findRegistrationsForEvent(eventId);
     }
 }
