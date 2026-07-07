@@ -1,6 +1,7 @@
 package com.library;
 
 import com.library.controller.LibraryController;
+import com.library.dto.EventRegistrationDto;
 import com.library.enums.Genre;
 import com.library.enums.MembershipType;
 import com.library.enums.Status;
@@ -43,7 +44,8 @@ public class LibraryManagement {
             System.out.println("15. Find Books By Author");
             System.out.println("16. Find Books Borrowed By Member");
             System.out.println("17. Filter Books");
-            System.out.println("18. Find Registrations For Event ID");
+            System.out.println("18. Find Registrations For Event");
+            System.out.println("19. Find No Shows For Event");
             System.out.println("0. Exit");
             System.out.print("Enter Your Choice: ");
 
@@ -347,12 +349,20 @@ case  4->{
                     libraryController=new LibraryController();
                     System.out.println("Enter Event Id : ");
                     long eventId=sc.nextInt();
-                    List<EventRegistration> eventRegistrations=libraryController.findRegistrationsForEvent(eventId);
-                    eventRegistrations.forEach(System.out::println);
+                    List<EventRegistrationDto> eventRegistrationsDto=libraryController.findRegistrationsForEvent(eventId);
+                    eventRegistrationsDto.forEach(System.out::println);
+                }
+                case 19 ->{
+                    libraryController=new LibraryController();
+                    System.out.println("Enter Event Id : ");
+                    long eventId=sc.nextInt();
+                    List<EventRegistrationDto> eventRegistrationsDto=libraryController.findNoShowsForEvent(eventId);
+                    eventRegistrationsDto.forEach(System.out::println);
+
                 }
 
                 default -> System.out.println("wrong choice");
-                //git commit -m "@ManyToMany relationship by RelationShip mode (EventRegistratio.java) connect LibraryEvent with Member,->findRegistrationsForEvent(eventId)";
+
 
 
 

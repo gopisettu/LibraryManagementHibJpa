@@ -1,5 +1,6 @@
 package com.library.controller;
 
+import com.library.dto.EventRegistrationDto;
 import com.library.enums.Genre;
 import com.library.enums.Status;
 import com.library.model.Author;
@@ -87,7 +88,11 @@ public class LibraryController {
         return libraryService.filterBooks(genre,status,year, authorId,title);
     }
 
-    public List<EventRegistration> findRegistrationsForEvent(long eventId) {
+    public List<EventRegistrationDto> findRegistrationsForEvent(long eventId) {
         return libraryService.findRegistrationsForEvent(eventId);
+    }
+
+    public List<EventRegistrationDto> findNoShowsForEvent(long eventId) {
+        return libraryService.findNoShowsForEvent(eventId);
     }
 }

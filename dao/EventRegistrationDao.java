@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface EventRegistrationDao {
     List<EventRegistration> findRegistrationsForEvent(long eventId);
+
+    List<EventRegistration> findNoShowsForEvent(long eventId);
 }

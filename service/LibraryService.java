@@ -8,13 +8,16 @@ import com.library.dao.impl.AuthorDaoImpl;
 import com.library.dao.impl.BookDaoImpl;
 import com.library.dao.impl.EventRegistrationDaoImpl;
 import com.library.dao.impl.MemberDaoImpl;
+import com.library.dto.EventRegistrationDto;
 import com.library.enums.Genre;
 import com.library.enums.Status;
+import com.library.mapper.EventRegistrationMapper;
 import com.library.model.Author;
 import com.library.model.Book;
 import com.library.model.EventRegistration;
 import com.library.model.Member;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class LibraryService {
@@ -106,7 +109,29 @@ public class LibraryService {
         return bookDao. filterBooks(genre,status,year, authorId,title);
     }
 
-    public List<EventRegistration> findRegistrationsForEvent(long eventId) {
-        return eventRegistrationDao.findRegistrationsForEvent(eventId);
+    public List<EventRegistrationDto> findRegistrationsForEvent(long eventId) {
+        List<EventRegistration> eventRegistrations = eventRegistrationDao.findRegistrationsForEvent(eventId);
+
+                return eventRegistrations.stream()
+                .map(EventRegistrationMapper::toDto)
+                .toList();
+
+    }
+
+    public List<EventRegistrationDto> findNoShowsForEvent(long eventId) {
+
+        List<EventRegistration> eventRegistrations =
+                eventRegistrationDao.findNoShowsForEvent(eventId);
+
+        List<EventRegistrationDto> eventRegistrationDtos = new ArrayList<>();
+
+        for (EventRegistration registration : eventRegistrations) {
+            eventRegistrationDtos.add(EventRegistrationMapper.toDto(registration));
+        }
+
+        return eventRegistrationDtos;
+        //        return eventRegistrations.stream()
+//                .map(EventRegistrationMapper::toDto)
+//                .toList();
     }
 }
