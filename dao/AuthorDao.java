@@ -12,4 +12,6 @@ public interface AuthorDao {
     List<Author> findAllAuthor();
 
     void deleteAuthor(Author author);
+
+    Author updateAuthor(Author author);
 }

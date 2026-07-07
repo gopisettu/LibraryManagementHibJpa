@@ -104,4 +104,17 @@ public class AuthorDaoImpl implements AuthorDao {
 
         }
     }
+
+    @Override
+    public Author updateAuthor(Author author) {
+        Transaction transaction=null;
+        try(Session session= sessionFactory.openSession()){
+            transaction=session.beginTransaction();
+            session.update(author);
+            transaction.commit();
+            return author;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

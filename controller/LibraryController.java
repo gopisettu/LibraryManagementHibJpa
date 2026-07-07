@@ -95,4 +95,8 @@ public class LibraryController {
     public List<EventRegistrationDto> findNoShowsForEvent(long eventId) {
         return libraryService.findNoShowsForEvent(eventId);
     }
+
+    public Author updateAuthor(Author author) {
+        return libraryService.updateAuthor(author);
+    }
 }

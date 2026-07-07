@@ -38,14 +38,15 @@ public class LibraryManagement {
             System.out.println("9.  View All Members");
             System.out.println("10. Update Book");
             System.out.println("11. Update Member");
-            System.out.println("12. Delete Book");
-            System.out.println("13. Delete Author");
-            System.out.println("14. Delete Member");
-            System.out.println("15. Find Books By Author");
-            System.out.println("16. Find Books Borrowed By Member");
-            System.out.println("17. Filter Books");
-            System.out.println("18. Find Registrations For Event");
-            System.out.println("19. Find No Shows For Event");
+            System.out.println("12. Update Author");
+            System.out.println("13. Delete Book");
+            System.out.println("14. Delete Author");
+            System.out.println("15. Delete Member");
+            System.out.println("16. Find Books By Author");
+            System.out.println("17. Find Books Borrowed By Member");
+            System.out.println("18. Filter Books");
+            System.out.println("19. Find Registrations For Event");
+            System.out.println("20. Find No Shows For Event");
             System.out.println("0. Exit");
             System.out.print("Enter Your Choice: ");
 
@@ -232,6 +233,28 @@ case  4->{
                     }
 
                 }
+                case 12->{
+                    libraryController=new LibraryController();
+
+                    System.out.println("Enter Author Id: ");
+                    int authorId=sc.nextInt();
+                    Author author=libraryController.findAuthorById(authorId);
+                    if(author==null){
+                        System.out.println("Invalid author Id"+authorId);
+                    }
+                    else {sc.nextLine();
+                        System.out.println("Enter New Name : ");
+                        author.setName(sc.nextLine());
+                        System.out.println("Enter New Country : ");
+                        author.setCountary(sc.nextLine());
+                       author=libraryController.updateAuthor(author);
+                        System.out.println(author);
+
+                    }
+
+
+
+                }
 
                 case 11->{
                     libraryController=new LibraryController();
@@ -268,7 +291,7 @@ case  4->{
 
                 }
 
-                case 12 -> {
+                case 13 -> {
                     try {
                         System.out.println("Enter Book Id to Delete : ");
                         int bookId = sc.nextInt();
@@ -282,7 +305,7 @@ case  4->{
 
                 }
 
-                case 13->{
+                case 14->{
                     try {
                         System.out.println("Enter Author Id to Delete : ");
                         int authorId = sc.nextInt();
@@ -295,7 +318,7 @@ case  4->{
                     break;
 
                 }
-                case 14 ->{
+                case 15 ->{
                     try {
                         System.out.println("Enter Member Id to Delete : ");
                         int memberId = sc.nextInt();
@@ -307,7 +330,7 @@ case  4->{
                     }
                     break;
                 }
-                case 15 ->{
+                case 16 ->{
                     try {
 
 
@@ -321,7 +344,7 @@ case  4->{
                     }
                    break;
                 }
-                case 16 ->{
+                case 17 ->{
 
                     try {
 
@@ -335,7 +358,7 @@ case  4->{
                         System.out.println(e.getMessage());
                     }
                 }
-                case 17 ->{
+                case 18 ->{
                     libraryController=new LibraryController();
                     Genre genre=Genre.HISTORY ;
                     Status status=Status.LOST;
@@ -345,14 +368,14 @@ case  4->{
                     List<Book> book=libraryController.filterBooks(genre,status,year,authorId,title);
                     book.forEach(System.out::println);
                 }
-                case 18 ->{
+                case 19 ->{
                     libraryController=new LibraryController();
                     System.out.println("Enter Event Id : ");
                     long eventId=sc.nextInt();
                     List<EventRegistrationDto> eventRegistrationsDto=libraryController.findRegistrationsForEvent(eventId);
                     eventRegistrationsDto.forEach(System.out::println);
                 }
-                case 19 ->{
+                case 20 ->{
                     libraryController=new LibraryController();
                     System.out.println("Enter Event Id : ");
                     long eventId=sc.nextInt();

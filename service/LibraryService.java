@@ -134,4 +134,8 @@ public class LibraryService {
 //                .map(EventRegistrationMapper::toDto)
 //                .toList();
     }
+
+    public Author updateAuthor(Author author) {
+        return authorDao.updateAuthor(author);
+    }
 }
