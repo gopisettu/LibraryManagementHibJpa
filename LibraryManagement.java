@@ -352,6 +352,7 @@ case  4->{
                 }
 
                 default -> System.out.println("wrong choice");
+                //git commit -m "@ManyToMany relationship by RelationShip mode (EventRegistratio.java) connect LibraryEvent with Member,->findRegistrationsForEvent(eventId)";
 
 
 
